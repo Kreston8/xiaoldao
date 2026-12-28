@@ -1,132 +1,106 @@
-<p align="center">
-  <img src="docs/assets/icon.svg" alt="小灵岛" width="120" />
-</p>
+<div align="center">
 
-<h1 align="center">小灵岛</h1>
+# 小灵岛 · xiaoldao
 
-<p align="center">A notification island for Android — one black pill at the top of the screen, plus a smaller standby pill on the home screen.</p>
+**Android 通知岛：屏幕顶部一颗黑色胶囊，桌面一颗常驻小药丸。**
 
-<p align="center">Plain Java, two overlay windows, no WebView.</p>
+纯 Java 实现 · 两个悬浮窗 · 无 WebView · 无账号 · 无统计
 
-<p align="center"><strong>Current version:</strong> 2.25</p>
+[![Version](https://img.shields.io/badge/release-v2.25.14-a83c1c)](https://github.com/Kreston8/xiaoldao/releases/latest)
+[![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-2f5d50)](#安装)
+[![License](https://img.shields.io/badge/license-MIT-6b6c66)](LICENSE)
 
-<p align="center">
-  <img src="docs/assets/og.jpg" alt="小灵岛 — a notification island for Android" width="100%" />
-</p>
+**官网** [xiaoldao.kreston8.xyz](https://xiaoldao.kreston8.xyz/) · **下载 APK** [GitHub Releases](https://github.com/Kreston8/xiaoldao/releases/latest) · **中文说明** [README.zh.md](README.zh.md)
 
-<p align="center">
-  <strong>Download:</strong>
-  <a href="https://github.com/Kreston8/xiaoldao/releases/latest">Android (APK)</a>
-  ·
-  <a href="https://xiaoldao.kreston8.xyz/">Website</a>
-  ·
-  <a href="https://github.com/Kreston8/xiaoldao">Source</a>
-</p>
+![小灵岛官网预览](docs/assets/og.jpg)
 
-English | [中文说明](README.zh.md)
-
-## Name
-
-**小灵岛 (xiaoldao)** — a small, bright island. One black capsule that comes out for the things you actually need to see, and a smaller pill that lives on the home screen.
-
-## Features
-
-- **Message cards**: a WeChat or QQ notification shows the contact's avatar, the sender and one line of the message.
-- **Pickup codes**: a pickup code in an SMS (`取件码` / `取货码` / `提货码`) is shown as `驿站名：1-2-3456`; a double tap copies just the code.
-- **Delivery**: 美团 / 闪购 / 京东 / 七鲜 arrival cards with a live countdown, each platform with its own switch.
-- **To-do**: a reminder posted by 小米笔记 (or any notes app whose label says 笔记 / 便签 / 备忘录) shows the item as a card.
-- **Calls**: an incoming-call card; on Android 12+ the number is 未知号码 because the platform no longer shares it.
-- **Alarm**: a heads-up fifteen minutes before the next clock alarm, with `还有 N 分钟响铃`.
-- **Music**: a slim strip with the album art and the current lyric line, lit character by character.
-- **Standby pill**: on the launcher, a smaller pill with 天气温度, 空气质量 AQI, 小灵岛表情 (two eyes), 每日一句, 农历 · 节气 and 屏幕时间 · 解锁 — each item with its own switch and its own position.
-- **Gestures**: tap opens the source app; double tap copies; swipe left dismisses for good; swipe up cycles what is waiting; long press then swipe up hides the island for three minutes.
-- **Appearance**: eight dark tints and a 0–100% opacity slider, applied to both windows at once.
-- **Auto update**: off by default; one check per hour against GitHub Releases, then the package is handed to the system installer.
-
-## Screenshots
-
-<p align="center">
-  <img src="docs/assets/shot-island.jpg" alt="The 岛 page" width="30%" />
-  <img src="docs/assets/shot-cards.jpg" alt="Card styles" width="30%" />
-  <img src="docs/assets/shot-permissions.jpg" alt="Permissions" width="30%" />
-</p>
-
-## Installation
-
-1. Open [Releases](https://github.com/Kreston8/xiaoldao/releases/latest) and download the newest `xiaoldao-*.apk`.
-2. Install it. MIUI will ask you to allow installs from this source.
-3. Open the app and grant, one line at a time: 悬浮窗权限, 通知使用权, and — if you want those cards — 短信权限, 电话权限, 使用情况访问.
-4. In MIUI: 应用管理 → 小灵岛 → 权限 → 后台弹出界面 on; 省电策略 → 无限制; 自启动 on. Without these three the island cannot be brought back after you leave the app.
-
-There is one universal APK. No ABI split, no native library. `minSdk 26` means Android 8.0 and newer.
-
-## What it cannot do
-
-- **To-do cards** come from the notes app's notification: 小米笔记 (`com.miui.notes`) and `com.miui.notepad` are recognised by package, other notes apps by a label containing 笔记 / 便签 / 备忘录. The app never reads the note database.
-- **Bluetooth battery was removed in 2.16.** Android has no public API for accessory battery — `BATTERY_LEVEL_CHANGED` needs `BLUETOOTH_PRIVILEGED` — and classic-only earbuds answer over the vendor's own protocol. Rather than ship a chip that may never show a number, the feature, its UI and both Bluetooth permissions are gone.
-- **Weather** is typed by hand: no location permission is requested. The tap opens 小米天气 when it is installed; MIUI must allow 后台弹出界面 for that jump to survive.
-- **Calls**: Android 12 and newer gives no phone number to a third-party app. The card shows what the call UI exposes, and tapping it returns to the call screen.
-- **SMS** cards open the conversation, not one single message.
-- **Lyrics** come from `music.163.com`; a track it does not have shows the title and artist only.
-- **Plain notifications, verification codes and navigation** no longer reach the island at all: the whitelist in `IslandService.allow()` only lets through the card kinds listed above.
-- The island never draws over the status bar, and it hides on the lock screen.
-- Cards are **desktop only** (except calls and alarms): a card that arrives while another app is in front waits for the launcher, and the standby pill hides the moment an app comes forward.
-
-## Network
-
-Eight hosts, all only when the feature is used: `geocoding-api.open-meteo.com`, `api.open-meteo.com`, `air-quality-api.open-meteo.com` (the typed city, cached 30 minutes), `music.163.com` (lyrics), `api.github.com` (the release list), `github.com` (fallback download link), and `objects.githubusercontent.com` / `release-assets.githubusercontent.com` (the redirect GitHub hands back). No analytics, no login, no other traffic. With every switch off the app makes no request at all.
-
-## Build
-
-CI builds on every push that touches `android/**` and publishes a release with the APK. The local route is the same Gradle project:
-
-```
-cd android
-gradle assembleRelease          # needs JDK 17 and an Android SDK with platform 34
-```
-
-Version numbers: `2.<batch>.<run number>`, where `versionCode = 1000 + <run number>` so a build from this repository can always update one from the older `islandcn` fork.
-
-Permissions, every switch and the full list of limits are in [android/README.md](android/README.md) ([中文](android/README.zh.md)).
-
-## Project Structure
-
-```text
-android/
-  app/src/main/java/com/kreston8/islandcn/
-    IslandService.java       Foreground service that owns both overlay windows
-    IslandView.java          The 46 dp capsule: width follows the content
-    StandbyView.java         The smaller pill on the launcher
-    XiaoldaoView.java        The mascot: two eyes and nothing else
-    IslandListener.java      NotificationListenerService — the whitelist gate
-    SmsReceiver.java         SMS_RECEIVED, so a pickup code arrives without the app
-    PhoneWatcher.java        Call-state callback
-    AlarmWatcher.java        Next alarm, fifteen minutes ahead
-    MediaWatcher.java        Playing media session, cover art and position
-    ContentParser.java       Classifier: codes, pickup numbers, delivery ETAs
-    IslandEvent.java         Event model and the icon/heading rules
-    Prefs.java               Switch store
-    Look.java                Tint and opacity for both windows
-    Updater.java             GitHub Release checks and download
-    MainActivity.java        The four pages: 岛 / 常驻 / 权限 / 设置
-  app/src/main/res/          Strings, vectors, launcher icon
-.github/workflows/           Build Android APK
-docs/                        Website (GitHub Pages) — assets and index.html
-```
-
-## Documentation
-
-- [android/README.md](android/README.md): how the screen is laid out, every switch, every permission and the full list of limits.
-- [android/README.zh.md](android/README.zh.md): the same in Chinese.
-- [NOTICE](NOTICE): credits, and the things this project deliberately does not claim.
-
-## Licence
-
-MIT, see [LICENSE](LICENSE). Credits and trademark notes in [NOTICE](NOTICE).
+</div>
 
 ---
 
-<p align="center">
-  <sub>小灵岛 (xiaoldao) is a notification island for Android, written in plain Java.<br/>
-  Inspired by <a href="https://github.com/opencoredev/islandcn">islandcn</a> (MIT). Not affiliated with Apple, Xiaomi or NetEase.</sub>
-</p>
+## 上线发布
+
+小灵岛已公开发布，当前版本 **v2.25.14**（`minSdk 26`，Android 8.0+），单文件通用 APK，无需 Root、无需 Google Play、无需注册账号。
+
+| 入口 | 地址 |
+| --- | --- |
+| 官网与文档 | https://xiaoldao.kreston8.xyz/ |
+| 最新安装包 | https://github.com/Kreston8/xiaoldao/releases/latest |
+| 源码 | https://github.com/Kreston8/xiaoldao |
+| 权限与逐项开关说明 | [android/README.md](android/README.md) · [中文](android/README.zh.md) |
+
+持续集成在每次 `android/**` 提交后自动构建并发布新 APK，应用内也支持每小时检查一次 GitHub Releases（默认关闭，可手动开启）。
+
+## 真实运行截图
+
+| 「岛」主页与运行状态 | 卡片样式 |
+| --- | --- |
+| ![小灵岛运行状态](docs/assets/shot-island.jpg) | ![小灵岛卡片样式](docs/assets/shot-cards.jpg) |
+
+![权限引导](docs/assets/shot-permissions.jpg)
+
+## 它能做什么
+
+- **消息卡片**：微信、QQ 通知显示联系人头像、发送者与一行内容。
+- **取件码**：短信中的 `取件码` / `取货码` / `提货码` 解析为 `驿站名：1-2-3456`，双击只复制码。
+- **外卖进度**：美团 / 闪购 / 京东 / 七鲜的送达卡片与倒计时，每个平台独立开关。
+- **待办提醒**：来自笔记类应用通知的待办条目，不读取笔记数据库。
+- **来电与闹钟**：来电卡片；下一个闹钟响铃前 15 分钟提醒。
+- **音乐条**：封面与当前歌词行逐字点亮。
+- **桌面常驻小药丸**：天气温度、空气质量 AQI、表情、每日一句、农历节气、屏幕时间与解锁次数，每项可单独开关与调位。
+- **手势**：点按打开来源应用、双击复制、左滑永久关闭、上滑切换下一条、长按后上滑隐藏 3 分钟。
+- **外观**：8 种深色底色与 0–100% 不透明度，两个悬浮窗同步生效。
+
+## 安装
+
+1. 在 [Releases](https://github.com/Kreston8/xiaoldao/releases/latest) 下载最新的 `xiaoldao-*.apk`。
+2. 安装（MIUI 会提示允许此来源安装）。
+3. 打开应用，按顺序授权：悬浮窗权限、通知使用权；需要对应卡片时再开短信、电话、使用情况访问。
+4. MIUI 建议额外设置：应用管理 → 小灵岛 → 权限 → 后台弹出界面开启；省电策略 → 无限制；自启动开启。否则切出应用后胶囊可能无法唤回。
+
+一个通用 APK，无 ABI 拆分、无 native 库。
+
+## 边界与隐私
+
+- 白名单机制：仅放行上述几类卡片，普通通知、验证码与导航不会上岛；不绘制在状态栏之上，锁屏隐藏。
+- 卡片仅在桌面显示（来电、闹钟除外）；天气由手填城市提供，不申请定位权限。
+- Android 12+ 不向第三方应用提供来电号码；蓝牙耳机电量功能已在 2.16 移除（系统无公开 API）。
+- 歌词来自 `music.163.com` 公开接口；天气、地理编码与空气质量来自 Open-Meteo（CC BY 4.0），仅发送手填城市并缓存 30 分钟；版本检查走 `api.github.com`。全部开关关闭时应用不发起任何网络请求，**无埋点、无账号、无广告**。
+
+完整权限清单、开关与限制见 [android/README.md](android/README.md)。
+
+## 从源码构建
+
+```bash
+cd android
+gradle assembleRelease   # JDK 17 + Android SDK platform 34
+```
+
+版本号规则 `2.<batch>.<run>`，`versionCode = 1000 + <run>`，可与早期的 `islandcn` 分支平滑升级。
+
+## 目录结构
+
+```text
+android/app/src/main/java/com/kreston8/islandcn/
+  IslandService.java    前台服务，管理两个悬浮窗
+  IslandView.java       46 dp 胶囊
+  StandbyView.java      桌面常驻药丸
+  IslandListener.java   通知监听与白名单
+  ContentParser.java    取件码 / 外卖 / 通知分类
+  Prefs.java / Look.java / Updater.java
+.github/workflows/      APK 自动构建与发布
+docs/                   GitHub Pages 官网
+```
+
+## 商标与版权声明（重要）
+
+本项目为独立的非商业开源作品，与任何手机厂商、系统或音乐平台无隶属、背书或赞助关系：
+
+- 名称「小灵岛 / xiaoldao」及图标、表情均为本项目原创绘制；未复制、描摹或打包任何第三方 App 图标、Logo 或美术资源。
+- **「Dynamic Island」「灵动岛」为 Apple Inc. 商标**；MIUI、HyperOS、小米、Redmi、POCO、微信、QQ、美团、京东、网易云音乐等均为各自权利人的商标。这些名称仅用于客观说明兼容性，不代表合作或授权。
+- 设计灵感来自 [opencoredev/islandcn](https://github.com/opencoredev/islandcn)（MIT，Copyright © 2026 Leo）；本仓库未包含其源码、素材或文案，Android 端为独立编写的 Java 实现。致谢详见 [NOTICE](NOTICE)。
+- 运行截图中的系统界面、应用名称与消息内容归各自权利人所有，仅用于展示本软件功能；截图不含真实个人信息。
+
+## 许可
+
+[MIT](LICENSE) — 自由使用、修改与分发，保留原版权声明即可。
