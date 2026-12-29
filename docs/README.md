@@ -15,7 +15,8 @@ docs/
     icon.svg          launcher icon, same geometry as the app's ic_launcher_foreground.xml
     og.jpg            social preview (1200 x 630)
     shot-island.jpg / shot-cards.jpg / shot-permissions.jpg   the three screenshots on the page
-    shot-food.jpg / shot-music.jpg / shot-standby.jpg        extra light card shots used by the GitHub READMEs
+    card-*.jpg                                                top strip of each light card shot, used by the Cards grid
+    shot-message/alarm/call/todo.jpg                          remaining light card shots (READMEs and the hero)
 ```
 
 There is no build step and no dependency: `docs/` is uploaded to GitHub Pages as-is by
@@ -47,9 +48,10 @@ free tier, and GitHub Pages is free for a public repository.
 ## Editing
 
 - Text: edit the two `index.html` files. Both pages carry the same sections in the same order.
-- Look: edit `assets/site.css`. Colours come from the app itself — the dark palette in
-  `MainActivity.java`, the capsule geometry in `IslandView.java` and `StandbyView.java`.
-- Screenshots: replace `assets/shot-island.jpg`, `shot-cards.jpg` and `shot-permissions.jpg` and keep the names; the page does not need editing. `shot-food.jpg`, `shot-music.jpg` and `shot-standby.jpg` are README-only card shots.
+- Look: edit `assets/site.css`; the dark page palette still follows the app's own theme.
+- Screenshots: the page shows the light-launcher shots. `assets/shot-*.jpg` are the full 786×1704
+  captures (the Screens figures and the hero phone); `assets/card-*.jpg` are 786×300 crops of the
+  matching shot for the Cards grid. Replace files, keep the names — no HTML edit needed.
 - Social image: replace `assets/og.jpg` (1200 x 630).
 
 ## If you later prefer /xiaoldao/ on the main site
