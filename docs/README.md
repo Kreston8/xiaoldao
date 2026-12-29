@@ -14,7 +14,8 @@ docs/
     site.css          one stylesheet for both pages
     icon.svg          launcher icon, same geometry as the app's ic_launcher_foreground.xml
     og.jpg            social preview (1200 x 630)
-    shot-*.jpg        the three screenshots used on the page
+    shot-island.jpg / shot-cards.jpg / shot-permissions.jpg   the three screenshots on the page
+    shot-food.jpg / shot-music.jpg / shot-standby.jpg        extra light card shots used by the GitHub READMEs
 ```
 
 There is no build step and no dependency: `docs/` is uploaded to GitHub Pages as-is by
@@ -48,7 +49,7 @@ free tier, and GitHub Pages is free for a public repository.
 - Text: edit the two `index.html` files. Both pages carry the same sections in the same order.
 - Look: edit `assets/site.css`. Colours come from the app itself — the dark palette in
   `MainActivity.java`, the capsule geometry in `IslandView.java` and `StandbyView.java`.
-- Screenshots: replace `assets/shot-*.jpg` and keep the three names; the page does not need editing.
+- Screenshots: replace `assets/shot-island.jpg`, `shot-cards.jpg` and `shot-permissions.jpg` and keep the names; the page does not need editing. `shot-food.jpg`, `shot-music.jpg` and `shot-standby.jpg` are README-only card shots.
 - Social image: replace `assets/og.jpg` (1200 x 630).
 
 ## If you later prefer /xiaoldao/ on the main site

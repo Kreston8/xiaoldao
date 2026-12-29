@@ -33,9 +33,15 @@
 
 ## 真实运行截图
 
-| 「岛」主页与运行状态 | 卡片样式 |
+浅色主题实拍。每张图里只有一颗岛，位置就是它实际绘制的位置：屏幕顶部居中，紧贴状态栏下沿（`statusBarHeight − 2dp`）。
+
+| 「岛」主页（预览效果） | 取件码卡片 |
 | --- | --- |
-| ![小灵岛运行状态](docs/assets/shot-island.jpg) | ![小灵岛卡片样式](docs/assets/shot-cards.jpg) |
+| ![小灵岛运行状态](docs/assets/shot-island.jpg) | ![取件码卡片](docs/assets/shot-cards.jpg) |
+
+| 外卖进度 | 音乐歌词 | 桌面常驻小药丸 |
+| --- | --- | --- |
+| ![外卖进度卡片](docs/assets/shot-food.jpg) | ![音乐歌词条](docs/assets/shot-music.jpg) | ![桌面常驻小药丸](docs/assets/shot-standby.jpg) |
 
 ![权限引导](docs/assets/shot-permissions.jpg)
 

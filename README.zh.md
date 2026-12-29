@@ -45,9 +45,16 @@
 
 ## 截图
 
+浅色主题实拍。每张图里只有一颗岛，位置就是它实际绘制的位置：屏幕顶部居中，紧贴状态栏下沿（`statusBarHeight − 2dp`）。
+
 <p align="center">
-  <img src="docs/assets/shot-island.jpg" alt="「岛」页" width="30%" />
-  <img src="docs/assets/shot-cards.jpg" alt="卡片样式" width="30%" />
+  <img src="docs/assets/shot-island.jpg" alt="「岛」页（预览效果）" width="30%" />
+  <img src="docs/assets/shot-cards.jpg" alt="取件码卡片" width="30%" />
+  <img src="docs/assets/shot-food.jpg" alt="外卖进度卡片" width="30%" />
+</p>
+<p align="center">
+  <img src="docs/assets/shot-music.jpg" alt="音乐歌词条" width="30%" />
+  <img src="docs/assets/shot-standby.jpg" alt="桌面常驻小药丸" width="30%" />
   <img src="docs/assets/shot-permissions.jpg" alt="权限页" width="30%" />
 </p>
 
